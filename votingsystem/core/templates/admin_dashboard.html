@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+  <h2>👑 Admin Dashboard</h2>
+
+  <ul class="dashboard-stats">
+    <li>Total Voters: {{ total_voters }}</li>
+    <li>Total Candidates: {{ total_candidates }}</li>
+    <li>Votes Cast: {{ votes_cast }}</li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+
+{% extends 'base.html' %}
+{% block title %}Vote Submitted{% endblock %}
+
+{% block content %}
+  <div class="success-message">
+    <h2>✅ Your vote has been successfully submitted!</h2>
+    <p>Thank you for participating in the election. 🗳️</p>
+    
+    <a href="{% url 'results' %}" class="btn">View Results</a>
+    <a href="{% url 'register' %}" class="btn">Register</a>
+  </div>
+{% endblock %}

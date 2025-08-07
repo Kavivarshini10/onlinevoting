@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="icon" href="{% static 'images/logo.png' %}">
+</head>
+
+<body>
+    <!-- 🌐 Header and Navigation Bar -->
+    <header class="navbar">
+        <div class="logo-title">
+            <img src="{% static 'images/logo.png' %}" class="logo" alt="Logo">
+            <span class="title">Online Voting System</span>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+            <a href="{% url 'results' %}">Results</a>
+        </nav>
+    </header>
+
+    <!-- 📢 Django Messages -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- 📄 Page Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 📌 Footer -->
+    <footer>
+        <p>© {{ year }} Online Voting System</p>
+    </footer>
+
+    <!-- 🎉 Confetti animation when message appears -->
+    
+    
+    {% block extra_js %}
+    {% if messages %}
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+        <script>
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+        });
+        </script>
+    {% endif %}
+    {% endblock %}
+
+    
+</body>
+</html>

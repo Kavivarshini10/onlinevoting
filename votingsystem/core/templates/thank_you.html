@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+<div class="thankyou-container">
+    <h2>✅ Thank you for registering!</h2>
+    <p>You can now log in and cast your vote.</p>
+
+    <!-- 🔐 Styled login button -->
+    <a href="{% url 'login' %}" class="login-button">🔐 Log In</a>
+</div>
+{% endblock %}
